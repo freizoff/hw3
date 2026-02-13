@@ -1,0 +1,105 @@
+import random
+
+
+
+# класс(пользовательский тип данных) работы
+class Job:
+    # конструктор(назначает значения при создании)
+    def __init__(self, name:str = "test_job", salary:float = 1):
+        self.name = name
+        self.salary = salary
+
+    """сеттеры(изменяют значения параметров)"""
+    # сеттер для имени
+    def set_name(self, name:str):
+        self.name = name
+
+    # сеттер для зарплаты
+    def set_salary(self, salary:float):
+        self.salary = salary
+
+
+
+# класс(пользовательский тип данных) человека
+class Human:
+    # конструктор(назначает значения при создании)
+    def __init__(self, name:str = "name", job:Job = None,
+                 home = None, car = None, money:float = 0):
+        self.name = name
+        self.job = job
+        self.home = home
+        self.happiness = 100
+        self.satiety = 100
+        self.car = car
+        self.money = money
+
+    """сеттеры(изменяют значения параметров)"""
+    # сеттер для имени
+    def set_name(self, name:str):
+        self.name = name
+
+    # сеттер для дома
+    def set_home(self, home):
+        self.home = home
+
+    # сеттер для машины
+    def set_car(self, car):
+        self.car = car
+
+    # сеттер для работы
+    def set_job(self, job:Job):
+        self.job = job
+
+    """функции"""
+    # функция покушать
+    def eat(self):
+        self.satiety += 10
+
+    # функция получать зарплату
+    def work(self):
+        self.money += self.job.salary
+
+
+
+# работы
+cybersecurity = Job("cybersec", 3000)
+backend_dev = Job("backend", 6000)
+creadev_cofounder = Job("creadev", 8000) #bilmirem pravilno ili net no pust budet co founder
+delivery = Job("dastavka", 800)
+
+# люди
+Farkhad = Human("Farkhad", cybersecurity, "mardakan_dacha", "MB_Maybach", 250)
+Asif_m = Human("Asif", creadev_cofounder, "seabreeze_dacha", "MB_w210", 1500)
+Jahangir = Human("Jahangir", backend_dev, "Yasamal", "BMW_Bumer", 1000)
+Alixan = Human("Alixan", delivery, "Ehmedli", "Lada VAZ 2112", 10)
+# список людей
+people_list = [Farkhad, Asif_m, Jahangir, Alixan]
+
+Farkhad.eat() # ест
+Farkhad.work() # зарабатывает
+
+Jahangir.eat() # ест
+Jahangir.work() # зарабатывает
+
+Asif_m.eat() # ест
+Asif_m.work() # зарабатывает
+
+Alixan.eat() # ест
+Alixan.work() # зарабатывает
+
+cybersecurity.set_salary(3000)
+cybersecurity.set_name("Cybersecurity")
+
+backend_dev.set_salary(6000)
+backend_dev.set_name("Programmist")
+
+delivery.set_salary(800)
+delivery.set_name("Wolt")
+
+creadev_cofounder.set_salary(8000)
+creadev_cofounder.set_name("Business")
+
+
+for person in people_list:
+    print(f"Job:\n\tName: {person.job.name} \n\tSalary: {person.job.salary}")
+    print(f"Human:\n\tName {person.name} \n\tJob: {person.job.name}({person.job.salary}) \n\tHome: {person.home} \n\tCar: {person.car} \n\tHappiness: {person.happiness} \n\tSatiety: {person.satiety} \n\tMoney: {person.money}")
